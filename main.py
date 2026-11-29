@@ -16,11 +16,17 @@ from PIL import Image, ImageDraw, ImageFont
 W, H = 1024, 1024
 OUT = "/output/entry.png"
 
-FD = "/usr/share/fonts/truetype/dejavu/"
-SERIF = FD + "DejaVuSerif-Bold.ttf"
-SERIF_R = FD + "DejaVuSerif.ttf"
-SANS = FD + "DejaVuSans.ttf"
-SANS_B = FD + "DejaVuSans-Bold.ttf"
+# Fonts are vendored in fonts/ beside this script so the run works on any
+# machine (the make.fun server image has no /usr/share/fonts). The system
+# path is only a fallback when a vendored file is missing.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+def _font_path(name):
+    p = os.path.join(_HERE, "fonts", name)
+    return p if os.path.exists(p) else "/usr/share/fonts/truetype/dejavu/" + name
+SERIF = _font_path("DejaVuSerif-Bold.ttf")
+SERIF_R = _font_path("DejaVuSerif.ttf")
+SANS = _font_path("DejaVuSans.ttf")
+SANS_B = _font_path("DejaVuSans-Bold.ttf")
 
 # palette
 PAPER = (247, 242, 231)
